@@ -10,6 +10,18 @@ NODE_DEFS = [
  ("Node_Assembly","Сборка ОСП",4),("Node_ScarlettCore","Ядро Скарлетт",10)]
 
 class MissionNode(BaseNode):
-    pass
+    """Узел с меткой назначения и собственным обработчиком телеметрии."""
+    def __init__(self, node_id, label, priority=5):
+        super().__init__(node_id, label, priority)
+        self.last_update = None
+    def update_telemetry(self, data):
+        super().update_telemetry(data)
+        self.last_update = data.get("timestamp")
+    def negotiate(self, request):
+        result = super().negotiate(request)
+        result["label"] = self.label
+        result["priority"] = self.priority
+        return result
 
-def create_nodes(): return {nid: MissionNode(nid,label,p) for nid,label,p in NODE_DEFS}
+def create_nodes():
+    return {nid: MissionNode(nid, label, priority) for nid, label, priority in NODE_DEFS}
