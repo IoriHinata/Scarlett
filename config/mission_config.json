@@ -1,0 +1,17 @@
+{
+  "mission_name": "Парадокс 11.34ω",
+  "departure": "Звезда X (5 св. лет от TON 618)",
+  "destination": "Система Сириуса",
+  "starting_mass_kg": 4500000000000,
+  "hull_length_m": 12000,
+  "hull_diameter_m": 1000,
+  "fuel_kg": 4000000000000,
+  "max_speed_c": 0.015,
+  "acceleration_years": 15,
+  "cruise_years": 570,
+  "archive_capsules": 5,
+  "colonist_minds": 2000,
+  "library_bytes": 4.2e18,
+  "factory_drones": 2,
+  "terraformers": 1500
+}
